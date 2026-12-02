@@ -64,7 +64,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;p
 <section class="view" id="einstellungen">
   <h1>Einstellungen</h1><p class="sub">Preise, Pfand und Artikelbezeichnungen ändern.</p>
   <div class="panel"><h2>Artikel und Preise</h2><div id="priceEditor"></div><button class="primary" id="savePrices" style="margin-top:12px">Preise speichern</button></div>
-  <div class="panel" style="margin-top:14px"><h2>Pfand</h2><div class="field"><label for="depositPrice">Pfand pro Stück (€)</label><input id="depositPrice" type="number" step=".01" min="0"></div><p class="note">Pfand als eigener Artikel: bei Ausgabe zum Warenkorb hinzufügen, bei Rückgabe den Artikel über die Minus-/Plus-Auswahl entsprechend ausgleichen oder den Pfandbetrag als Rückgabe buchen.</p><button class="primary" id="saveDeposit">Pfand speichern</button></div>
+  <div class="panel" style="margin-top:14px"><h2>Pfand</h2><div class="field"><label for="depositPrice">Pfand pro Stück (€)</label><input id="depositPrice" type="number" step=".01" min="0"></div><p class="note">Bei Ausgabe „Pfand“ auswählen (+3,00 €), bei Rückgabe „Pfand zurück“ auswählen (−3,00 €). Die Erstattung wird automatisch vom Zahlbetrag abgezogen.</p><button class="primary" id="saveDeposit">Pfand speichern</button></div>
   <div class="panel" style="margin-top:14px"><h2>Datensicherung</h2><p class="note">Verkaufsdaten bleiben im Browser auf diesem Gerät. Exportiere regelmäßig eine CSV-Datei. Ein Wechsel des Geräts oder das Löschen der Browserdaten überträgt bzw. sichert die Buchungen nicht automatisch.</p><button class="secondary" id="backup">Verkäufe als JSON sichern</button><div class="field"><label for="restoreFile">Sicherung wiederherstellen</label><input type="file" id="restoreFile" accept="application/json"></div></div>
 </section>
 </main>
@@ -93,7 +93,8 @@ const defaultProducts=[
 ];
 const money=n=>new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR"}).format(n);
 const euro=s=>{const n=Number(String(s).replace(",", "."));return Number.isFinite(n)?n:0};
-let products=load("phw-products",defaultProducts),cart={},sales=load("phw-sales",[]);\nif(localStorage.getItem("phw-catalog-version")!=="2"){products=structuredClone(defaultProducts);localStorage.setItem("phw-catalog-version","2");localStorage.setItem("phw-products",JSON.stringify(products));}
+let products=load("phw-products",defaultProducts),cart={},sales=load("phw-sales",[]);
+if(localStorage.getItem("phw-catalog-version")!=="2"){products=structuredClone(defaultProducts);localStorage.setItem("phw-catalog-version","2");localStorage.setItem("phw-products",JSON.stringify(products));}
 function load(k,f){try{const v=JSON.parse(localStorage.getItem(k));return v??structuredClone(f)}catch{return structuredClone(f)}}
 function persist(){localStorage.setItem("phw-products",JSON.stringify(products));localStorage.setItem("phw-sales",JSON.stringify(sales))}
 const today=()=>new Date().toLocaleDateString("en-CA");

@@ -33,7 +33,7 @@ input,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:
 .view{display:none}.view.active{display:block}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:15px 0}.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:14px}.stat small{color:var(--muted)}.stat b{display:block;font-size:25px;margin-top:5px}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:10px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px;text-transform:uppercase}
-.note{font-size:13px;color:var(--muted);line-height:1.5}.order-banner{max-width:1250px;margin:12px auto 0;padding:0 18px}.order-banner>div{background:#e6f1e7;border:2px solid #a9cbb0;color:#173b2c;border-radius:16px;padding:12px 20px;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;box-shadow:0 3px 12px #20332312}.order-banner-label{font-size:13px;font-weight:800;letter-spacing:.08em}.order-banner strong{font-size:clamp(28px,4vw,40px);line-height:1}.order-banner-hint{font-size:14px;font-weight:650}@media(max-width:600px){.order-banner{padding:0 12px}.order-banner>div{gap:7px;flex-direction:column;padding:12px}}.pill{display:inline-block;background:#edf2eb;color:var(--green);padding:4px 8px;border-radius:99px;font-size:12px;font-weight:700}
+.note{font-size:13px;color:var(--muted);line-height:1.5}.order-banner{margin:0 0 15px}.order-banner>div{background:#e6f1e7;border:2px solid #a9cbb0;color:#173b2c;border-radius:14px;padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;box-shadow:0 3px 12px #20332312}.order-banner-label{font-size:11px;font-weight:800;letter-spacing:.06em}.order-banner strong{font-size:30px;line-height:1}.order-banner-hint{font-size:12px;font-weight:650;width:100%;text-align:center}.pill{display:inline-block;background:#edf2eb;color:var(--green);padding:4px 8px;border-radius:99px;font-size:12px;font-weight:700}
 .overlay{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.overlay.open{display:flex}.dialog{width:min(440px,100%);background:white;border-radius:18px;padding:20px}.dialog h2{margin-bottom:5px}
 @media(max-width:850px){main{grid-template-columns:1fr;padding:12px}.cart{position:static;order:-1}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}header{align-items:flex-start;flex-direction:column}.cartrow{grid-template-columns:1fr auto}}
 @media(min-width:851px){.cart{grid-column:2;grid-row:1 / span 2}.salesarea{grid-column:1}}
@@ -41,13 +41,13 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;p
 </head>
 <body>
 <header><div class="brand"><small>PH Heidelberg</small>Winterzauber · Kasse</div><nav><button class="active" data-view="kasse">Kasse</button><button data-view="auswertung">Tagesabschluss</button><button data-view="einstellungen">Einstellungen</button></nav></header>
-<div id="orderBanner" class="order-banner" hidden><div><span class="order-banner-label">BESTELLNUMMER FÜR DIESE BESTELLUNG</span><strong id="orderBannerNumber">–</strong><span class="order-banner-hint">Diese Nummer dem Gast nennen.</span></div></div>
 <main>
 <section class="salesarea view active" id="kasse">
   <h1>Verkauf</h1><p class="sub">Artikel antippen, Menge anpassen und Gesamtbetrag kassieren.</p>
   <div id="productSections"></div>
 </section>
 <aside class="panel cart">
+  <div id="orderBanner" class="order-banner" hidden><div><span class="order-banner-label">BESTELLNUMMER FÜR DIESE BESTELLUNG</span><strong id="orderBannerNumber">–</strong><span class="order-banner-hint">Diese Nummer dem Gast nennen.</span></div></div>
   <h2>Aktuelle Bestellung <span class="pill" id="cartCount">0 Artikel</span></h2>
   <div id="cartItems" class="empty">Noch keine Artikel ausgewählt.</div>
   <div class="total"><span>Gesamt</span><b id="cartTotal">0,00 €</b></div>

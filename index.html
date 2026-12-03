@@ -12,14 +12,14 @@ header{background:var(--green);color:white;padding:18px max(16px,env(safe-area-i
 .brand{font-weight:800;letter-spacing:.02em}.brand small{display:block;color:#d9e5d9;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
 nav{display:flex;gap:6px;flex-wrap:wrap}nav button{background:#ffffff18;color:#fff;border:1px solid #ffffff35;padding:9px 12px;border-radius:10px;font-weight:650}
 nav button.active{background:white;color:var(--green)}
-main{max-width:1250px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(310px,.8fr);gap:18px}
+main{max-width:1800px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.9fr) minmax(260px,.75fr);gap:18px}
 h1{font-size:clamp(22px,3vw,30px);margin:0 0 4px}h2{font-size:18px;margin:0 0 12px}
 .sub{color:var(--muted);margin:0 0 17px;font-size:14px}
 .section{margin:0 0 18px}.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
 .item{border:1px solid var(--line);border-radius:16px;background:#fff;padding:15px;min-height:98px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:8px;box-shadow:0 2px 6px #1c33200a;cursor:pointer}
 .item:active{transform:scale(.98)}.item strong{font-size:16px}.item span{font-size:14px;color:var(--green2);font-weight:750}
 .panel{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 3px 12px #2033230a}
-.cart{position:sticky;top:90px;align-self:start}.empty{padding:27px 8px;text-align:center;color:var(--muted)}
+.cart,.recent-orders{position:sticky;top:90px;align-self:start;max-height:calc(100vh - 108px);overflow-y:auto}.empty{padding:27px 8px;text-align:center;color:var(--muted)}
 .cartrow{display:grid;grid-template-columns:1fr auto;gap:5px;padding:11px 0;border-bottom:1px solid var(--line)}
 .cartrow .name{font-weight:650}.cartrow small{display:block;color:var(--muted);font-weight:400}
 .qty{display:flex;align-items:center;gap:7px}.qty button,.smallbtn{border:1px solid var(--line);border-radius:9px;background:#f8f8f4;min-width:30px;height:30px;font-weight:800}
@@ -35,8 +35,9 @@ input,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:10px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px;text-transform:uppercase}
 .note{font-size:13px;color:var(--muted);line-height:1.5}.order-banner{margin:0 0 15px}.order-banner>div{background:#e6f1e7;border:2px solid #a9cbb0;color:#173b2c;border-radius:14px;padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;box-shadow:0 3px 12px #20332312}.order-banner-label{font-size:11px;font-weight:800;letter-spacing:.06em}.order-banner strong{font-size:30px;line-height:1}.order-banner-hint{font-size:12px;font-weight:650;width:100%;text-align:center}.pill{display:inline-block;background:#edf2eb;color:var(--green);padding:4px 8px;border-radius:99px;font-size:12px;font-weight:700}
 .overlay{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.overlay.open{display:flex}.dialog{width:min(440px,100%);background:white;border-radius:18px;padding:20px}.dialog h2{margin-bottom:5px}
-@media(max-width:850px){main{grid-template-columns:1fr;padding:12px}.cart{position:static;order:-1}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}header{align-items:flex-start;flex-direction:column}.cartrow{grid-template-columns:1fr auto}}
-@media(min-width:851px){.cart{grid-column:2;grid-row:1 / span 2}.salesarea{grid-column:1}}
+@media(max-width:1050px){main{grid-template-columns:minmax(0,1.1fr) minmax(290px,.9fr);padding:12px}.cart{grid-column:2;grid-row:1 / span 2}.salesarea{grid-column:1}.recent-orders{grid-column:1 / -1;position:static;max-height:none}}
+@media(max-width:700px){main{grid-template-columns:1fr;padding:12px}.cart,.recent-orders{position:static;max-height:none;grid-column:1}.cart{order:-1}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}header{align-items:flex-start;flex-direction:column}.cartrow{grid-template-columns:1fr auto}}
+@media(min-width:1051px){.salesarea{grid-column:1;grid-row:1 / span 2}.cart{grid-column:2;grid-row:1 / span 2}.recent-orders{grid-column:3;grid-row:1 / span 2}}
 </style>
 </head>
 <body>
@@ -55,10 +56,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;p
   <div class="total" style="font-size:15px;padding:4px 0"><span id="changeLabel">Rückgeld</span><b id="change" style="font-size:20px">–</b></div>
   <div class="actions"><button class="secondary" id="clearCart">Leeren</button><button class="primary" id="completeSale" disabled>Verkauf buchen</button></div>
   <p class="note">Ein gebuchter Verkauf wird in der Tagesübersicht dieses Geräts gespeichert.</p>
-  <div style="border-top:1px solid var(--line);margin-top:16px;padding-top:15px">
-    <h2>Aktuelle Bestellungen <span class="pill" id="recentOrderCount">0</span></h2>
-    <div id="recentOrders" class="note">Heute noch keine Bestellungen gebucht.</div>
-  </div>
+</aside>
+<aside class="panel recent-orders view active" id="recentOrdersPanel">
+  <h2>Aktuelle Bestellungen <span class="pill" id="recentOrderCount">0</span></h2>
+  <div id="recentOrders" class="note">Heute noch keine Bestellungen gebucht.</div>
 </aside>
 <section class="view" id="auswertung">
   <h1>Tagesabschluss</h1><p class="sub">Verkaufsübersicht für dieses Gerät.</p>

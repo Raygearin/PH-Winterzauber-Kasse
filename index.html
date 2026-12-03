@@ -82,8 +82,8 @@ const defaultProducts=[
 {id:"apfelwein",name:"Apfelwein",category:"Getränke",price:2.50},
 {id:"pfaelzer",name:"Pfälzer Glühwein",category:"Getränke",price:3.00},
 {id:"sondermischung",name:"Hessen Meets Paradies",category:"Getränke",price:3.50},
-{id:"schuss",name:"Schuss",category:"Extras & Schnaps",price:0.50},
-{id:"schnaps",name:"Schnaps",category:"Extras & Schnaps",price:1.50},
+{id:"schuss",name:"Schuss",category:"Getränke",price:0.50},
+{id:"schnaps",name:"Schnaps",category:"Getränke",price:1.50},
 {id:"bratwurst",name:"Bratwurst im Brötchen",category:"Essen",price:3.00},
 {id:"veganwurst",name:"Vegane Wurst im Brötchen",category:"Essen",price:3.00},
 {id:"pommes",name:"Pommes",category:"Essen",price:2.50},
@@ -103,7 +103,7 @@ const defaultProducts=[
 const money=n=>new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR"}).format(n);
 const euro=s=>{const n=Number(String(s).replace(",", "."));return Number.isFinite(n)?n:0};
 let products=load("phw-products",defaultProducts),cart={},sales=load("phw-sales",[]);const orderCounters={};let orderNumbersMigrated=false;sales.forEach(s=>{const next=(orderCounters[s.day]||0)+1;if(!Number.isInteger(Number(s.orderNo))||Number(s.orderNo)<1){s.orderNo=next;orderNumbersMigrated=true;}orderCounters[s.day]=Math.max(next,Number(s.orderNo)||0);});if(orderNumbersMigrated)localStorage.setItem("phw-sales",JSON.stringify(sales));
-if(localStorage.getItem("phw-catalog-version")!=="5"){const renamed=products.find(p=>p.id==="sondermischung");if(renamed)renamed.name="Hessen Meets Paradies";else products.push({id:"sondermischung",name:"Hessen Meats Paradies",category:"Getränke",price:3.50});if(!products.some(p=>p.id==="karin_terflot_waffel"))products.push({id:"karin_terflot_waffel",name:"Karin Terflot Waffel",category:"Waffeln",price:3.50});localStorage.setItem("phw-catalog-version","5");localStorage.setItem("phw-products",JSON.stringify(products));}
+if(localStorage.getItem("phw-catalog-version")!=="6"){products.forEach(p=>{if(p.id==="schuss"||p.id==="schnaps")p.category="Getränke";if(p.id==="sondermischung")p.name="Hessen Meets Paradies";});if(!products.some(p=>p.id==="sondermischung"))products.push({id:"sondermischung",name:"Hessen Meets Paradies",category:"Getränke",price:3.50});if(!products.some(p=>p.id==="karin_terflot_waffel"))products.push({id:"karin_terflot_waffel",name:"Karin Terflot Waffel",category:"Waffeln",price:3.50});localStorage.setItem("phw-catalog-version","6");localStorage.setItem("phw-products",JSON.stringify(products));}
 function load(k,f){try{const v=JSON.parse(localStorage.getItem(k));return v??structuredClone(f)}catch{return structuredClone(f)}}
 function persist(){localStorage.setItem("phw-products",JSON.stringify(products));localStorage.setItem("phw-sales",JSON.stringify(sales))}
 const today=()=>new Date().toLocaleDateString("en-CA");

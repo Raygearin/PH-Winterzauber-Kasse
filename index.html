@@ -21,6 +21,8 @@ h1{font-size:clamp(22px,3vw,30px);margin:0 0 4px}h2{font-size:18px;margin:0 0 12
 .panel{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 3px 12px #2033230a}
 .cart,.recent-orders{position:sticky;top:90px;align-self:start;max-height:calc(100vh - 108px);overflow-y:auto}.empty{padding:27px 8px;text-align:center;color:var(--muted)}
 .cartrow{display:grid;grid-template-columns:1fr auto;gap:5px;padding:11px 0;border-bottom:1px solid var(--line)}
+/* Kompakte Bestellliste: mehr Bestellungen auf einen Blick */
+#recentOrders{font-size:12px;line-height:1.25}#recentOrders>div{padding:5px 0!important}#recentOrders small{font-size:10px}#recentOrders button{padding:3px 7px!important;font-size:10px!important}#recentOrders .order-items{font-size:11px}
 .cartrow .name{font-weight:650}.cartrow small{display:block;color:var(--muted);font-weight:400}
 .qty{display:flex;align-items:center;gap:7px}.qty button,.smallbtn{border:1px solid var(--line);border-radius:9px;background:#f8f8f4;min-width:30px;height:30px;font-weight:800}
 .total{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:800;padding:16px 0 8px}.total b{font-size:28px;color:var(--green)}
